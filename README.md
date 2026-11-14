@@ -1,25 +1,53 @@
 # Proyecto Artemis — Escenario 3: Inyección Translunar (TLI) e Inercia
 
-Simulador interactivo en lenguaje C (estándar **C11**) que modela física y energéticamente la maniobra de **Inyección Translunar (TLI)** de la nave espacial **Orion** impulsada por la etapa superior **ICPS**, su posterior tramo en vuelo inercial y la evaluación de alcance del punto de equilibrio gravitatorio Tierra-Luna mediante el principio de conservación de la energía mecánica.
+**Universidad:** Universidad Tecnológica Nacional — Facultad Regional Resistencia
+
+**Carrera:** Ingeniería en Sistemas de Información
+
+**Asignatura:** Algoritmos y Estructuras de Datos
+
+**Comisión:** K 1.2
+
+**Integrantes:**
+- Nicolás Arzuaga
+- Juan Agustín Centurión
+- María Paz Kulgawczuk
+- Hernan Lautaro Mierez
+- Marcos Ariel Romero
+
+Simulador interactivo en lenguaje C (estándar **C11**) que modela la maniobra de **Inyección Translunar (TLI)** de la nave espacial **Orion**, impulsada por la etapa superior **ICPS**, su posterior vuelo sin propulsión y una evaluación energética basada en el principio de conservación de la energía mecánica. El programa determina si la energía disponible después de la TLI es suficiente para alcanzar el nivel de potencial del punto de equilibrio gravitatorio Tierra-Luna dentro de un modelo idealizado, sin calcular una trayectoria orbital real.
 
 ---
 
 ## Tabla de Contenidos
 
-1. [Descripción del Escenario Físico](#-descripción-del-escenario-físico)
-2. [Arquitectura del Proyecto](#-arquitectura-del-proyecto)
-3. [Análisis Técnico del Uso de Punteros](#-análisis-técnico-del-uso-de-punteros)
-4. [Depuración de Errores y Validación Robusta de Entradas](#-depuración-de-errores-y-validación-robusta-de-entradas)
-5. [Declaración de Uso de Inteligencia Artificial (IA)](#-declaración-de-uso-de-inteligencia-artificial-ia)
-6. [Respuestas Analíticas a la Consigna](#-respuestas-analíticas-a-la-consigna)
-7. [Compilación y Ejecución](#-compilación-y-ejecución)
-8. [Límites del Modelo](#-límites-del-modelo)
+1. [Descripción del Escenario Físico](#descripción-del-escenario-físico)
+2. [Arquitectura del Proyecto](#arquitectura-del-proyecto)
+3. [Análisis Técnico del Uso de Punteros](#análisis-técnico-del-uso-de-punteros)
+4. [Depuración de Errores y Validación Robusta de Entradas](#depuración-de-errores-y-validación-robusta-de-entradas)
+5. [Declaración de Uso de Inteligencia Artificial (IA)](#declaración-de-uso-de-inteligencia-artificial-ia)
+6. [Respuestas Analíticas a la Consigna](#respuestas-analíticas-a-la-consigna)
+7. [Compilación y Ejecución](#compilación-y-ejecución)
+8. [Límites del Modelo](#límites-del-modelo)
 
 ---
 
 ## Descripción del Escenario Físico
 
 Partiendo de una órbita terrestre baja (**LEO**, $h = 192\,000\text{ m}$), la etapa ICPS enciende su motor principal para llevar a la nave Orion ($m = 26\,000\text{ kg}$) hasta una velocidad de inyección translunar de referencia $v_{\text{TLI}} = 10\,900\text{ m/s}$ ($10.9\text{ km/s}$). Inmediatamente después, la etapa ICPS se desacopla y los motores se apagan por completo, iniciando el viaje hacia la Luna ubicada a una distancia media $D = 384\,000\,000\text{ m}$.
+
+### Funcionamiento de la simulación
+
+ARTEMIS permite al usuario asumir el rol de operador de una misión espacial mediante un menú interactivo.
+
+El simulador ofrece dos modalidades:
+
+- **Misión de referencia:** utiliza los parámetros establecidos en la consigna.
+- **Simulación experimental:** permite modificar la masa de Orion y la rapidez base de inyección dentro de los rangos admitidos.
+
+Durante la misión, el operador selecciona un ajuste ideal de rapidez durante la TLI: **0, +10 o +50 m/s**. Posteriormente, avanza por tres eventos: maniobra TLI, vuelo sin propulsión y evaluación energética.
+
+El programa permite consultar reportes parciales y, al completar la simulación, presenta el resultado energético y el historial de eventos. También incluye una sección de fundamentos físicos.
 
 ### Parámetros y Constantes del Sistema (`artemis.h`)
 
@@ -124,7 +152,7 @@ En cumplimiento con las buenas prácticas de integridad académica, el grupo dec
 
 1. **Revisión y Validación del Modelo Físico**:
    * Verificación del planteamiento analítico del potencial gravitatorio específico combinado Tierra-Luna ($u(r) = -GM_T/r - GM_L/(D-r)$) y de la deducción algebraica del punto de equilibrio gravitatorio estático.
-   * Contraste numérico de los resultados del programa frente a los valores teóricos del Escenario 3 (confirmando por qué con $v_{\text{TLI}} = 10\,900\text{ m/s}$ existe un leve déficit energético de $\approx 33.48\text{ kJ/kg}$ en el modelo 1D para alcanzar el punto de equilibrio a $345\,672.69\text{ km}$).
+   * Contraste numérico de los resultados del programa frente a los valores teóricos del Escenario 3 (confirmando por qué con $v_{\text{TLI}} = 10\,900\text{ m/s}$ existe un leve déficit energético de $\approx 57.15\text{ kJ/kg}$ en el modelo 1D para alcanzar el punto de equilibrio a $345\,672.37\text{ km}$).
 2. **Depuración Avanzada de Código y Manejo de `stdin` (`validaciones.c`)**:
    * Dado que la validación segura de flujos de entrada en C mediante punteros dobles (`strtol`/`strtod`), el control de banderas de error del sistema (`errno.h`, `limits.h`) y el vaciado manual del búfer de entrada (`stdin`) representan un tópico de alta complejidad para el nivel actual del grupo, se recurrió a la IA para estructurar y depurar el módulo `validaciones.c` y resolver errores de compilación y sincronización en Git.
    * Todo el código sugerido fue analizado, comentado y adaptado por los integrantes del grupo para asegurar su total comprensión tanto en la defensa oral como en la integración con `main.c` y `artemis.c`.
@@ -139,9 +167,9 @@ Una vez que la etapa ICPS se desacopla y se apagan los motores, la nave Orion av
 
 Al iniciar el tramo inercial en LEO ($r_i = R_T + h_{\text{LEO}} = 6\,563\,000\text{ m}$), la aceleración neta es:
 
-$$a_{\text{neta}} = -\frac{G M_T}{r_i^2} + \frac{G M_L}{(D - r_i)^2} \approx -9.252855\text{ m/s}^2$$
+$$a_{\text{neta}} = -\frac{G M_T}{r_i^2} + \frac{G M_L}{(D - r_i)^2} \approx -9.253363\text{ m/s}^2$$
 
-El signo negativo demuestra que la atracción terrestre frena progresivamente a la nave a medida que se aleja de la Tierra.
+El signo negativo indica que, en la posición inicial del modelo sobre el eje Tierra-Luna, predomina la atracción gravitatoria terrestre. Esta aceleración se opone al desplazamiento idealizado hacia la Luna, pero no representa una desaceleración orbital real calculada para Orion.
 
 ### b) Energía cinética inicial tras la maniobra TLI
 
@@ -157,32 +185,32 @@ $$k_i = \frac{1}{2} v_i^2 = 59\,405\,000\text{ J/kg}$$
 
 El punto donde se igualan en magnitud las fuerzas gravitatorias de la Tierra y la Luna se ubica a:
 
-$$r_{\text{eq}} = \frac{D}{1 + \sqrt{M_L / M_T}} \approx 345\,672.69\text{ km desde el centro terrestre}$$
+$$r_{\text{eq}} = \frac{D}{1 + \sqrt{M_L / M_T}} \approx 345\,672.37\text{ km desde el centro terrestre}$$
 
 El cambio de potencial gravitatorio específico desde LEO ($r_i = 6\,563\text{ km}$) hasta $r_{\text{eq}}$ es:
 
-$$\Delta u = u(r_{\text{eq}}) - u(r_i) \approx 59\,438\,484.33\text{ J/kg}$$
+$$\Delta u = u(r_{\text{eq}}) - u(r_i) \approx 59\,462\,148.26\text{ J/kg}$$
 
 La velocidad mínima idealizada de salida para alcanzar ese punto con velocidad final nula es:
 
-$$v_{\text{min}} = \sqrt{2 \Delta u} \approx 10\,903.07\text{ m/s}$$
+$$v_{\text{min}} = \sqrt{2 \Delta u} \approx 10\,905.24\text{ m/s}$$
 
 * **Sin ajuste adicional ($v = 10\,900\text{ m/s}$)**: Como $k_i < \Delta u$, la energía cinética inicial no alcanza por un pequeño margen y se requiere un **trabajo específico adicional mínimo (`deficit_energetico_j_kg`)** de:
-  $$w_{\text{ext}} = \Delta u - k_i \approx 33\,484.33\text{ J/kg}$$
-* **Con ajuste pequeño ($+10\text{ m/s} \implies v = 10\,910\text{ m/s}$)**: La nave supera el umbral energético ($w_{\text{ext}} = 0.00\text{ J/kg}$) y cruza el punto de equilibrio.
+  $$w_{\text{ext}} = \max(0,\Delta u-k_i) \approx 57\,148.26\text{ J/kg}$$
+* **Con ajuste pequeño ($+10\text{ m/s} \implies v = 10\,910\text{ m/s}$)**: La energía disponible supera el umbral energético del modelo idealizado, sin que esto permita afirmar que Orion cruza físicamente el punto de equilibrio.
 
 ### d) Justificación energética del consumo de combustible (Ida vs. Regreso)
 
 La masa de la Tierra es $\approx 81.3$ veces mayor que la de la Luna ($M_T \gg M_L$), lo que crea una marcada asimetría entre ambos pozos de potencial gravitatorio:
 
-1. **Ida (Tierra $\to$ Luna)**: Salir desde LEO hasta el punto de equilibrio exige vencer una barrera de potencial de $\Delta u \approx 59.44\text{ MJ/kg}$ (además del enorme trabajo previo para subir desde la superficie terrestre hasta LEO).
-2. **Regreso (Luna $\to$ Tierra)**: Vencer la gravedad lunar desde las cercanías de la Luna hasta el punto de equilibrio requiere apenas $\approx 1.6\text{ MJ/kg}$. Adicionalmente, por la **ecuación del cohete de Tsiolkovski**, al despegar de la Tierra es necesario acelerar toda la masa de combustible que se utilizará en las maniobras posteriores, multiplicando exponencialmente el propelente requerido al inicio de la misión.
+1. **Ida (Tierra $\to$ Luna):** Alejarse de la Tierra requiere aumentar la energía potencial gravitatoria. En nuestro modelo, el incremento de potencial específico desde LEO hasta el punto de equilibrio es de aproximadamente $59.46\text{ MJ/kg}$. Además, una misión real necesita energía adicional para alcanzar inicialmente la órbita terrestre desde la superficie.
+2. **Regreso (Luna $\to$ Tierra):** El campo gravitatorio lunar es considerablemente más débil que el terrestre. La atracción gravitatoria de la Tierra puede favorecer el regreso de la nave, transformando energía potencial en cinética durante su aproximación. Esto permite justificar cualitativamente la diferencia entre las necesidades energéticas de ambos trayectos, aunque el simulador no calcula el consumo real de combustible ni una trayectoria de retorno.
 
 ---
 
 ## Compilación y Ejecución
 
-## 1. Requisitos previos
+### 1. Requisitos previos
 
 Para trabajar en **Windows** con Visual Studio Code se necesita:
 
@@ -206,7 +234,7 @@ gcc --version
 mingw32-make --version
 ```
 
-## 2. ¿Qué hace el Makefile?
+### 2. ¿Qué hace el Makefile?
 
 El `Makefile` **automatiza la compilación**: evita tener que escribir manualmente el comando completo de GCC cada vez.
 
@@ -221,7 +249,7 @@ En este proyecto:
 
 No es necesario modificar el `Makefile` para compilar la versión entregada.
 
-## 3. Compilar ARTEMIS
+### 3. Compilar ARTEMIS
 
 1. Abrí en VS Code la **carpeta raíz del repositorio**, donde se encuentra el archivo `Makefile`.
 2. Abrí una terminal en esa carpeta.
@@ -233,7 +261,7 @@ mingw32-make
 
 Si el proceso termina sin errores, se habrá generado **`artemis.exe`** en la misma carpeta. Ese archivo es el programa compilado y se puede ejecutar sin volver a compilar, siempre que se conserven los componentes necesarios del entorno de ejecución.
 
-## 4. Ejecutar el programa
+### 4. Ejecutar el programa
 
 Desde **PowerShell** de VS Code:
 
@@ -249,7 +277,7 @@ Desde **MSYS2 UCRT64**:
 
 Se abrirá el menú de ARTEMIS en la terminal para comenzar la simulación.
 
-## 5. Limpiar y volver a compilar (opcional)
+### 5. Limpiar y volver a compilar (opcional)
 
 Para borrar el ejecutable creado:
 
